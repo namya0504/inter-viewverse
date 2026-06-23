@@ -9,10 +9,16 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as OopRouteImport } from './routes/oop'
 import { Route as DsaRouteImport } from './routes/dsa'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as IndexRouteImport } from './routes/index'
 
+const OopRoute = OopRouteImport.update({
+  id: '/oop',
+  path: '/oop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DsaRoute = DsaRouteImport.update({
   id: '/dsa',
   path: '/dsa',
@@ -33,34 +39,45 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/dsa': typeof DsaRoute
+  '/oop': typeof OopRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/dsa': typeof DsaRoute
+  '/oop': typeof OopRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/dashboard': typeof DashboardRoute
   '/dsa': typeof DsaRoute
+  '/oop': typeof OopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dashboard' | '/dsa'
+  fullPaths: '/' | '/dashboard' | '/dsa' | '/oop'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dashboard' | '/dsa'
-  id: '__root__' | '/' | '/dashboard' | '/dsa'
+  to: '/' | '/dashboard' | '/dsa' | '/oop'
+  id: '__root__' | '/' | '/dashboard' | '/dsa' | '/oop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DashboardRoute: typeof DashboardRoute
   DsaRoute: typeof DsaRoute
+  OopRoute: typeof OopRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/oop': {
+      id: '/oop'
+      path: '/oop'
+      fullPath: '/oop'
+      preLoaderRoute: typeof OopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dsa': {
       id: '/dsa'
       path: '/dsa'
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DashboardRoute: DashboardRoute,
   DsaRoute: DsaRoute,
+  OopRoute: OopRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
