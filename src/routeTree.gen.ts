@@ -9,8 +9,74 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WebRouteImport } from './routes/web'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as OsRouteImport } from './routes/os'
+import { Route as OopRouteImport } from './routes/oop'
+import { Route as HrRouteImport } from './routes/hr'
+import { Route as DsaRouteImport } from './routes/dsa'
+import { Route as DbmsRouteImport } from './routes/dbms'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AptitudeRouteImport } from './routes/aptitude'
+import { Route as AppDevRouteImport } from './routes/app-dev'
+import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WebRoute = WebRouteImport.update({
+  id: '/web',
+  path: '/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsRoute = OsRouteImport.update({
+  id: '/os',
+  path: '/os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OopRoute = OopRouteImport.update({
+  id: '/oop',
+  path: '/oop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrRoute = HrRouteImport.update({
+  id: '/hr',
+  path: '/hr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DsaRoute = DsaRouteImport.update({
+  id: '/dsa',
+  path: '/dsa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbmsRoute = DbmsRouteImport.update({
+  id: '/dbms',
+  path: '/dbms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AptitudeRoute = AptitudeRouteImport.update({
+  id: '/aptitude',
+  path: '/aptitude',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppDevRoute = AppDevRouteImport.update({
+  id: '/app-dev',
+  path: '/app-dev',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AchievementsRoute = AchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +85,186 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/app-dev': typeof AppDevRoute
+  '/aptitude': typeof AptitudeRoute
+  '/dashboard': typeof DashboardRoute
+  '/dbms': typeof DbmsRoute
+  '/dsa': typeof DsaRoute
+  '/hr': typeof HrRoute
+  '/oop': typeof OopRoute
+  '/os': typeof OsRoute
+  '/progress': typeof ProgressRoute
+  '/web': typeof WebRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/app-dev': typeof AppDevRoute
+  '/aptitude': typeof AptitudeRoute
+  '/dashboard': typeof DashboardRoute
+  '/dbms': typeof DbmsRoute
+  '/dsa': typeof DsaRoute
+  '/hr': typeof HrRoute
+  '/oop': typeof OopRoute
+  '/os': typeof OsRoute
+  '/progress': typeof ProgressRoute
+  '/web': typeof WebRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/achievements': typeof AchievementsRoute
+  '/app-dev': typeof AppDevRoute
+  '/aptitude': typeof AptitudeRoute
+  '/dashboard': typeof DashboardRoute
+  '/dbms': typeof DbmsRoute
+  '/dsa': typeof DsaRoute
+  '/hr': typeof HrRoute
+  '/oop': typeof OopRoute
+  '/os': typeof OsRoute
+  '/progress': typeof ProgressRoute
+  '/web': typeof WebRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/achievements'
+    | '/app-dev'
+    | '/aptitude'
+    | '/dashboard'
+    | '/dbms'
+    | '/dsa'
+    | '/hr'
+    | '/oop'
+    | '/os'
+    | '/progress'
+    | '/web'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/achievements'
+    | '/app-dev'
+    | '/aptitude'
+    | '/dashboard'
+    | '/dbms'
+    | '/dsa'
+    | '/hr'
+    | '/oop'
+    | '/os'
+    | '/progress'
+    | '/web'
+  id:
+    | '__root__'
+    | '/'
+    | '/achievements'
+    | '/app-dev'
+    | '/aptitude'
+    | '/dashboard'
+    | '/dbms'
+    | '/dsa'
+    | '/hr'
+    | '/oop'
+    | '/os'
+    | '/progress'
+    | '/web'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AchievementsRoute: typeof AchievementsRoute
+  AppDevRoute: typeof AppDevRoute
+  AptitudeRoute: typeof AptitudeRoute
+  DashboardRoute: typeof DashboardRoute
+  DbmsRoute: typeof DbmsRoute
+  DsaRoute: typeof DsaRoute
+  HrRoute: typeof HrRoute
+  OopRoute: typeof OopRoute
+  OsRoute: typeof OsRoute
+  ProgressRoute: typeof ProgressRoute
+  WebRoute: typeof WebRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/web': {
+      id: '/web'
+      path: '/web'
+      fullPath: '/web'
+      preLoaderRoute: typeof WebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/os': {
+      id: '/os'
+      path: '/os'
+      fullPath: '/os'
+      preLoaderRoute: typeof OsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oop': {
+      id: '/oop'
+      path: '/oop'
+      fullPath: '/oop'
+      preLoaderRoute: typeof OopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr': {
+      id: '/hr'
+      path: '/hr'
+      fullPath: '/hr'
+      preLoaderRoute: typeof HrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dsa': {
+      id: '/dsa'
+      path: '/dsa'
+      fullPath: '/dsa'
+      preLoaderRoute: typeof DsaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dbms': {
+      id: '/dbms'
+      path: '/dbms'
+      fullPath: '/dbms'
+      preLoaderRoute: typeof DbmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aptitude': {
+      id: '/aptitude'
+      path: '/aptitude'
+      fullPath: '/aptitude'
+      preLoaderRoute: typeof AptitudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app-dev': {
+      id: '/app-dev'
+      path: '/app-dev'
+      fullPath: '/app-dev'
+      preLoaderRoute: typeof AppDevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,17 +277,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AchievementsRoute: AchievementsRoute,
+  AppDevRoute: AppDevRoute,
+  AptitudeRoute: AptitudeRoute,
+  DashboardRoute: DashboardRoute,
+  DbmsRoute: DbmsRoute,
+  DsaRoute: DsaRoute,
+  HrRoute: HrRoute,
+  OopRoute: OopRoute,
+  OsRoute: OsRoute,
+  ProgressRoute: ProgressRoute,
+  WebRoute: WebRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
