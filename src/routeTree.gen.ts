@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as OsRouteImport } from './routes/os'
 import { Route as OopRouteImport } from './routes/oop'
 import { Route as HrRouteImport } from './routes/hr'
 import { Route as DsaRouteImport } from './routes/dsa'
@@ -17,6 +18,11 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AptitudeRouteImport } from './routes/aptitude'
 import { Route as IndexRouteImport } from './routes/index'
 
+const OsRoute = OsRouteImport.update({
+  id: '/os',
+  path: '/os',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OopRoute = OopRouteImport.update({
   id: '/oop',
   path: '/oop',
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
+  '/os': typeof OsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
+  '/os': typeof OsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
+  '/os': typeof OsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,8 +100,17 @@ export interface FileRouteTypes {
     | '/dsa'
     | '/hr'
     | '/oop'
+    | '/os'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aptitude' | '/dashboard' | '/dbms' | '/dsa' | '/hr' | '/oop'
+  to:
+    | '/'
+    | '/aptitude'
+    | '/dashboard'
+    | '/dbms'
+    | '/dsa'
+    | '/hr'
+    | '/oop'
+    | '/os'
   id:
     | '__root__'
     | '/'
@@ -102,6 +120,7 @@ export interface FileRouteTypes {
     | '/dsa'
     | '/hr'
     | '/oop'
+    | '/os'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -112,10 +131,18 @@ export interface RootRouteChildren {
   DsaRoute: typeof DsaRoute
   HrRoute: typeof HrRoute
   OopRoute: typeof OopRoute
+  OsRoute: typeof OsRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/os': {
+      id: '/os'
+      path: '/os'
+      fullPath: '/os'
+      preLoaderRoute: typeof OsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/oop': {
       id: '/oop'
       path: '/oop'
@@ -176,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   DsaRoute: DsaRoute,
   HrRoute: HrRoute,
   OopRoute: OopRoute,
+  OsRoute: OsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -11,6 +11,7 @@ export const Route = createFileRoute("/os")({
 
 type Algo = "FCFS" | "SJF" | "RR" | "Priority";
 interface Proc { id: string; arrival: number; burst: number; priority: number }
+interface RRProc extends Proc { remaining: number }
 interface GanttSeg { id: string; start: number; end: number }
 
 function schedule(algo: Algo, ps: Proc[], quantum = 2): { gantt: GanttSeg[]; stats: { id: string; ct: number; tat: number; wt: number }[] } {
