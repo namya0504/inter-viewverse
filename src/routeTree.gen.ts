@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WebRouteImport } from './routes/web'
 import { Route as OsRouteImport } from './routes/os'
 import { Route as OopRouteImport } from './routes/oop'
 import { Route as HrRouteImport } from './routes/hr'
@@ -18,6 +19,11 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AptitudeRouteImport } from './routes/aptitude'
 import { Route as IndexRouteImport } from './routes/index'
 
+const WebRoute = WebRouteImport.update({
+  id: '/web',
+  path: '/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OsRoute = OsRouteImport.update({
   id: '/os',
   path: '/os',
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
+  '/web': typeof WebRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
+  '/web': typeof WebRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
+  '/web': typeof WebRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/hr'
     | '/oop'
     | '/os'
+    | '/web'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/hr'
     | '/oop'
     | '/os'
+    | '/web'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/hr'
     | '/oop'
     | '/os'
+    | '/web'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,10 +144,18 @@ export interface RootRouteChildren {
   HrRoute: typeof HrRoute
   OopRoute: typeof OopRoute
   OsRoute: typeof OsRoute
+  WebRoute: typeof WebRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/web': {
+      id: '/web'
+      path: '/web'
+      fullPath: '/web'
+      preLoaderRoute: typeof WebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/os': {
       id: '/os'
       path: '/os'
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   HrRoute: HrRoute,
   OopRoute: OopRoute,
   OsRoute: OsRoute,
+  WebRoute: WebRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
