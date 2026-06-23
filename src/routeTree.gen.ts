@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebRouteImport } from './routes/web'
+import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as OsRouteImport } from './routes/os'
 import { Route as OopRouteImport } from './routes/oop'
 import { Route as HrRouteImport } from './routes/hr'
@@ -23,6 +24,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const WebRoute = WebRouteImport.update({
   id: '/web',
   path: '/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OsRoute = OsRouteImport.update({
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
+  '/progress': typeof ProgressRoute
   '/web': typeof WebRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
+  '/progress': typeof ProgressRoute
   '/web': typeof WebRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
+  '/progress': typeof ProgressRoute
   '/web': typeof WebRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/hr'
     | '/oop'
     | '/os'
+    | '/progress'
     | '/web'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/hr'
     | '/oop'
     | '/os'
+    | '/progress'
     | '/web'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/hr'
     | '/oop'
     | '/os'
+    | '/progress'
     | '/web'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   HrRoute: typeof HrRoute
   OopRoute: typeof OopRoute
   OsRoute: typeof OsRoute
+  ProgressRoute: typeof ProgressRoute
   WebRoute: typeof WebRoute
 }
 
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/web'
       fullPath: '/web'
       preLoaderRoute: typeof WebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/os': {
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   HrRoute: HrRoute,
   OopRoute: OopRoute,
   OsRoute: OsRoute,
+  ProgressRoute: ProgressRoute,
   WebRoute: WebRoute,
 }
 export const routeTree = rootRouteImport
