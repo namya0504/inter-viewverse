@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as OopRouteImport } from './routes/oop'
 import { Route as HrRouteImport } from './routes/hr'
 import { Route as DsaRouteImport } from './routes/dsa'
+import { Route as DbmsRouteImport } from './routes/dbms'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AptitudeRouteImport } from './routes/aptitude'
 import { Route as IndexRouteImport } from './routes/index'
@@ -29,6 +30,11 @@ const HrRoute = HrRouteImport.update({
 const DsaRoute = DsaRouteImport.update({
   id: '/dsa',
   path: '/dsa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbmsRoute = DbmsRouteImport.update({
+  id: '/dbms',
+  path: '/dbms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aptitude': typeof AptitudeRoute
   '/dashboard': typeof DashboardRoute
+  '/dbms': typeof DbmsRoute
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aptitude': typeof AptitudeRoute
   '/dashboard': typeof DashboardRoute
+  '/dbms': typeof DbmsRoute
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
@@ -68,22 +76,39 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/aptitude': typeof AptitudeRoute
   '/dashboard': typeof DashboardRoute
+  '/dbms': typeof DbmsRoute
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
   '/oop': typeof OopRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aptitude' | '/dashboard' | '/dsa' | '/hr' | '/oop'
+  fullPaths:
+    | '/'
+    | '/aptitude'
+    | '/dashboard'
+    | '/dbms'
+    | '/dsa'
+    | '/hr'
+    | '/oop'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aptitude' | '/dashboard' | '/dsa' | '/hr' | '/oop'
-  id: '__root__' | '/' | '/aptitude' | '/dashboard' | '/dsa' | '/hr' | '/oop'
+  to: '/' | '/aptitude' | '/dashboard' | '/dbms' | '/dsa' | '/hr' | '/oop'
+  id:
+    | '__root__'
+    | '/'
+    | '/aptitude'
+    | '/dashboard'
+    | '/dbms'
+    | '/dsa'
+    | '/hr'
+    | '/oop'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AptitudeRoute: typeof AptitudeRoute
   DashboardRoute: typeof DashboardRoute
+  DbmsRoute: typeof DbmsRoute
   DsaRoute: typeof DsaRoute
   HrRoute: typeof HrRoute
   OopRoute: typeof OopRoute
@@ -110,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/dsa'
       fullPath: '/dsa'
       preLoaderRoute: typeof DsaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dbms': {
+      id: '/dbms'
+      path: '/dbms'
+      fullPath: '/dbms'
+      preLoaderRoute: typeof DbmsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -140,6 +172,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AptitudeRoute: AptitudeRoute,
   DashboardRoute: DashboardRoute,
+  DbmsRoute: DbmsRoute,
   DsaRoute: DsaRoute,
   HrRoute: HrRoute,
   OopRoute: OopRoute,
