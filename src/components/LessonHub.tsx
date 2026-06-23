@@ -103,7 +103,3 @@ export function LessonHub({ category, lessons, title, accent }: { category: Cate
     </Layout>
   );
 }
-
-export const Route = createFileRoute("/_lessonhub")({
-  component: () => null,
-});
