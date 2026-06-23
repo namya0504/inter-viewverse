@@ -36,7 +36,7 @@ function schedule(algo: Algo, ps: Proc[], quantum = 2): { gantt: GanttSeg[]; sta
     }
   } else {
     // Round Robin
-    const q: Proc[] = [];
+    const q: RRProc[] = [];
     const arrived = new Set<string>();
     const enqueueArrived = () => {
       for (const p of procs.sort((a, b) => a.arrival - b.arrival)) {
