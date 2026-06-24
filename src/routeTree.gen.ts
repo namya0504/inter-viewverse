@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebRouteImport } from './routes/web'
+import { Route as VideoQuizRouteImport } from './routes/video-quiz'
+import { Route as VideoHistoryRouteImport } from './routes/video-history'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as OsRouteImport } from './routes/os'
 import { Route as OopRouteImport } from './routes/oop'
@@ -25,6 +27,16 @@ import { Route as IndexRouteImport } from './routes/index'
 const WebRoute = WebRouteImport.update({
   id: '/web',
   path: '/web',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoQuizRoute = VideoQuizRouteImport.update({
+  id: '/video-quiz',
+  path: '/video-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoHistoryRoute = VideoHistoryRouteImport.update({
+  id: '/video-history',
+  path: '/video-history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProgressRoute = ProgressRouteImport.update({
@@ -95,6 +107,8 @@ export interface FileRoutesByFullPath {
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
+  '/video-history': typeof VideoHistoryRoute
+  '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
 }
 export interface FileRoutesByTo {
@@ -109,6 +123,8 @@ export interface FileRoutesByTo {
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
+  '/video-history': typeof VideoHistoryRoute
+  '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
 }
 export interface FileRoutesById {
@@ -124,6 +140,8 @@ export interface FileRoutesById {
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
+  '/video-history': typeof VideoHistoryRoute
+  '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
 }
 export interface FileRouteTypes {
@@ -140,6 +158,8 @@ export interface FileRouteTypes {
     | '/oop'
     | '/os'
     | '/progress'
+    | '/video-history'
+    | '/video-quiz'
     | '/web'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -154,6 +174,8 @@ export interface FileRouteTypes {
     | '/oop'
     | '/os'
     | '/progress'
+    | '/video-history'
+    | '/video-quiz'
     | '/web'
   id:
     | '__root__'
@@ -168,6 +190,8 @@ export interface FileRouteTypes {
     | '/oop'
     | '/os'
     | '/progress'
+    | '/video-history'
+    | '/video-quiz'
     | '/web'
   fileRoutesById: FileRoutesById
 }
@@ -183,6 +207,8 @@ export interface RootRouteChildren {
   OopRoute: typeof OopRoute
   OsRoute: typeof OsRoute
   ProgressRoute: typeof ProgressRoute
+  VideoHistoryRoute: typeof VideoHistoryRoute
+  VideoQuizRoute: typeof VideoQuizRoute
   WebRoute: typeof WebRoute
 }
 
@@ -193,6 +219,20 @@ declare module '@tanstack/react-router' {
       path: '/web'
       fullPath: '/web'
       preLoaderRoute: typeof WebRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-quiz': {
+      id: '/video-quiz'
+      path: '/video-quiz'
+      fullPath: '/video-quiz'
+      preLoaderRoute: typeof VideoQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-history': {
+      id: '/video-history'
+      path: '/video-history'
+      fullPath: '/video-history'
+      preLoaderRoute: typeof VideoHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/progress': {
@@ -287,6 +327,8 @@ const rootRouteChildren: RootRouteChildren = {
   OopRoute: OopRoute,
   OsRoute: OsRoute,
   ProgressRoute: ProgressRoute,
+  VideoHistoryRoute: VideoHistoryRoute,
+  VideoQuizRoute: VideoQuizRoute,
   WebRoute: WebRoute,
 }
 export const routeTree = rootRouteImport
