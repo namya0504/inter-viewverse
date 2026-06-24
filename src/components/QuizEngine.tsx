@@ -226,16 +226,28 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
             <span className="text-2xl font-bold text-yellow-300">+{session.xpEarned} XP</span>
           </div>
 
-          {session.unlockedAchievements.length > 0 && (
-            <div className="mb-8">
-              <div className="text-sm text-white/60 mb-2">Achievements Unlocked</div>
-              <div className="flex flex-wrap justify-center gap-2">
-                {Array.from(new Set(session.unlockedAchievements)).map((a) => (
-                  <span key={a} className="px-3 py-1.5 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/40 rounded-full text-sm">🏆 {a}</span>
-                ))}
+          {(() => {
+            const weakMap: Record<string, number> = {};
+            session.wrongIds.forEach((id) => {
+              const q = byId.get(id);
+              if (q) weakMap[q.category] = (weakMap[q.category] || 0) + 1;
+            });
+            const weakAreas = Object.entries(weakMap).sort((a, b) => b[1] - a[1]);
+            if (weakAreas.length === 0) return null;
+            return (
+              <div className="mb-8 text-left max-w-xl mx-auto">
+                <div className="text-sm font-semibold text-white/80 mb-2 text-center">🎯 Areas To Improve</div>
+                <div className="flex flex-wrap justify-center gap-2 mb-3">
+                  {weakAreas.map(([cat, n]) => (
+                    <span key={cat} className="px-3 py-1.5 bg-rose-500/15 border border-rose-500/40 rounded-full text-sm">
+                      {cat} <span className="text-rose-300 font-bold">×{n}</span>
+                    </span>
+                  ))}
+                </div>
+                <div className="text-xs text-white/60 text-center">Use "Practice Wrong Answers" below to revisit these and master the concepts.</div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           <div className="flex flex-wrap justify-center gap-3">
             <button onClick={restartFresh} className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white font-semibold rounded-xl hover:opacity-90">
@@ -249,10 +261,23 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
               disabled={session.wrongIds.length === 0}
               className="flex items-center gap-2 px-5 py-2.5 bg-rose-500/20 border border-rose-500/40 hover:bg-rose-500/30 rounded-xl font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <Target className="size-4" /> Practice Wrong Answers ({session.wrongIds.length})
+              <Target className="size-4" /> Retry Wrong Questions ({session.wrongIds.length})
+            </button>
+            <button
+              onClick={() => {
+                const wrongQ = session.wrongIds[0] ? byId.get(session.wrongIds[0]) : null;
+                if (wrongQ) { setLearnQuestion(wrongQ); setLearnUserAnswer(null); setLearnOpen(true); }
+              }}
+              disabled={session.wrongIds.length === 0}
+              className="flex items-center gap-2 px-5 py-2.5 bg-cyan-500/20 border border-cyan-500/40 hover:bg-cyan-500/30 rounded-xl font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <Brain className="size-4" /> Understand Concepts
             </button>
           </div>
         </motion.div>
+        {learnQuestion && (
+          <LearnModal open={learnOpen} onClose={() => setLearnOpen(false)} question={learnQuestion} userAnswer={learnUserAnswer} pool={questions} />
+        )}
       </div>
     );
   }
