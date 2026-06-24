@@ -106,7 +106,6 @@ function VideoHistory() {
                 <div className="mt-3 grid grid-cols-2 gap-2">
                   <Link
                     to="/video-quiz"
-                    search={{ url: it.url } as never}
                     className="px-3 py-1.5 rounded-lg bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-xs font-bold flex items-center justify-center gap-1"
                   >
                     <RefreshCw className="size-3" /> Retake
