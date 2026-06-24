@@ -350,12 +350,39 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
                 className={`mt-4 p-4 rounded-xl border ${feedback === "correct" ? "bg-green-500/10 border-green-500/30" : "bg-red-500/10 border-red-500/30"}`}
               >
                 <div className="font-bold text-lg mb-1">
-                  {feedback === "correct" ? "✓ Correct! +100 XP" : "❌ Wrong (+10 XP)"}
+                  {feedback === "correct" ? "✓ Correct! +100 XP" : "❌ Incorrect (+10 XP)"}
                 </div>
+                {feedback === "wrong" && (
+                  <div className="grid sm:grid-cols-2 gap-2 my-3">
+                    <div className="p-2 rounded-lg bg-red-500/10 border border-red-500/30 text-sm">
+                      <div className="text-xs text-red-300 uppercase tracking-wide">Your Answer</div>
+                      <div className="font-medium">{selected !== null ? `${String.fromCharCode(65 + selected)}. ${current.options[selected]}` : "—"}</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-green-500/10 border border-green-500/30 text-sm">
+                      <div className="text-xs text-green-300 uppercase tracking-wide">Correct Answer</div>
+                      <div className="font-medium">{String.fromCharCode(65 + current.correctAnswer)}. {current.options[current.correctAnswer]}</div>
+                    </div>
+                  </div>
+                )}
                 <div className="text-sm text-white/80">{current.explanation}</div>
-                <div className="text-xs text-white/50 mt-2">
-                  {session.pos + 1 >= session.queue.length ? "Showing results..." : "Loading next question..."}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    onClick={() => { setLearnQuestion(current); setLearnUserAnswer(selected); setLearnOpen(true); }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-fuchsia-500 to-cyan-500 rounded-lg text-sm font-semibold"
+                  >
+                    <BookOpen className="size-4" /> 📖 Understand This Question
+                  </button>
+                  {feedback === "wrong" && (
+                    <button onClick={advance} className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 border border-white/20 hover:bg-white/15 rounded-lg text-sm font-semibold">
+                      Next Question <ChevronRight className="size-4" />
+                    </button>
+                  )}
                 </div>
+                {feedback === "correct" && (
+                  <div className="text-xs text-white/50 mt-2">
+                    {session.pos + 1 >= session.queue.length ? "Showing results..." : "Loading next question..."}
+                  </div>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
