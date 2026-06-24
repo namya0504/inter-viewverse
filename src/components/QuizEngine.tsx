@@ -146,7 +146,10 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
       return updated;
     });
 
-    setTimeout(() => { setPopup(null); advance(); }, 2000);
+    if (correct) {
+      setTimeout(() => { setPopup(null); advance(); }, 1500);
+    }
+    // On wrong: do NOT auto-advance. User must click Next or Understand This Question.
   }
 
   function restartFresh() {
