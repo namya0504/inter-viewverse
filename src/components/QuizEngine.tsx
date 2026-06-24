@@ -226,6 +226,17 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
             <span className="text-2xl font-bold text-yellow-300">+{session.xpEarned} XP</span>
           </div>
 
+          {session.unlockedAchievements.length > 0 && (
+            <div className="mb-8">
+              <div className="text-sm text-white/60 mb-2">Achievements Unlocked</div>
+              <div className="flex flex-wrap justify-center gap-2">
+                {Array.from(new Set(session.unlockedAchievements)).map((a) => (
+                  <span key={a} className="px-3 py-1.5 bg-gradient-to-r from-yellow-500/20 to-orange-500/20 border border-yellow-500/40 rounded-full text-sm">🏆 {a}</span>
+                ))}
+              </div>
+            </div>
+          )}
+
           {(() => {
             const weakMap: Record<string, number> = {};
             session.wrongIds.forEach((id) => {
