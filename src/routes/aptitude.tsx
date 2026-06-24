@@ -7,7 +7,7 @@ export const Route = createFileRoute("/aptitude")({
   head: () => ({ meta: [{ title: "Aptitude Battle — InterviewVerse" }, { name: "description", content: "100 quantitative aptitude questions." }] }),
   component: () => (
     <Layout>
-      <QuizEngine category="aptitude" questions={aptitudeQuestions} title="⚔️ Aptitude Battle" accent="from-cyan-400 to-blue-500" />
+      <QuizEngine category="aptitude" questions={aptitudeQuestions} title="⚔️ Aptitude Battle" accent="from-cyan-400 to-blue-500" limit={30} />
     </Layout>
   ),
 });
