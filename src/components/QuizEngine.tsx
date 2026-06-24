@@ -4,7 +4,8 @@ import { Link } from "@tanstack/react-router";
 import type { Question } from "@/data/dsa";
 import { recordAnswer, toggleFavorite, useProgress, type Category } from "@/lib/storage";
 import { Confetti } from "./Confetti";
-import { Heart, Lightbulb, Shuffle, ChevronRight, Search, Eye, Timer, RotateCcw, Home, Target, Trophy } from "lucide-react";
+import { LearnModal } from "./LearnModal";
+import { Heart, Lightbulb, Shuffle, ChevronRight, Eye, Timer, RotateCcw, Home, Target, Trophy, BookOpen, Brain } from "lucide-react";
 
 interface Props {
   category: Category;
@@ -84,6 +85,9 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
   const [timer, setTimer] = useState(0);
   const [confetti, setConfetti] = useState(0);
   const [popup, setPopup] = useState<string | null>(null);
+  const [learnOpen, setLearnOpen] = useState(false);
+  const [learnQuestion, setLearnQuestion] = useState<Question | null>(null);
+  const [learnUserAnswer, setLearnUserAnswer] = useState<number | null>(null);
 
   const isComplete = !!session && session.pos >= session.queue.length;
   const currentId = session && !isComplete ? session.queue[session.pos] : null;
@@ -142,7 +146,10 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
       return updated;
     });
 
-    setTimeout(() => { setPopup(null); advance(); }, 2000);
+    if (correct) {
+      setTimeout(() => { setPopup(null); advance(); }, 1500);
+    }
+    // On wrong: do NOT auto-advance. User must click Next or Understand This Question.
   }
 
   function restartFresh() {
@@ -230,6 +237,29 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
             </div>
           )}
 
+          {(() => {
+            const weakMap: Record<string, number> = {};
+            session.wrongIds.forEach((id) => {
+              const q = byId.get(id);
+              if (q) weakMap[q.category] = (weakMap[q.category] || 0) + 1;
+            });
+            const weakAreas = Object.entries(weakMap).sort((a, b) => b[1] - a[1]);
+            if (weakAreas.length === 0) return null;
+            return (
+              <div className="mb-8 text-left max-w-xl mx-auto">
+                <div className="text-sm font-semibold text-white/80 mb-2 text-center">🎯 Areas To Improve</div>
+                <div className="flex flex-wrap justify-center gap-2 mb-3">
+                  {weakAreas.map(([cat, n]) => (
+                    <span key={cat} className="px-3 py-1.5 bg-rose-500/15 border border-rose-500/40 rounded-full text-sm">
+                      {cat} <span className="text-rose-300 font-bold">×{n}</span>
+                    </span>
+                  ))}
+                </div>
+                <div className="text-xs text-white/60 text-center">Use "Practice Wrong Answers" below to revisit these and master the concepts.</div>
+              </div>
+            );
+          })()}
+
           <div className="flex flex-wrap justify-center gap-3">
             <button onClick={restartFresh} className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-white font-semibold rounded-xl hover:opacity-90">
               <RotateCcw className="size-4" /> Restart Quiz
@@ -242,10 +272,23 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
               disabled={session.wrongIds.length === 0}
               className="flex items-center gap-2 px-5 py-2.5 bg-rose-500/20 border border-rose-500/40 hover:bg-rose-500/30 rounded-xl font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
             >
-              <Target className="size-4" /> Practice Wrong Answers ({session.wrongIds.length})
+              <Target className="size-4" /> Retry Wrong Questions ({session.wrongIds.length})
+            </button>
+            <button
+              onClick={() => {
+                const wrongQ = session.wrongIds[0] ? byId.get(session.wrongIds[0]) : null;
+                if (wrongQ) { setLearnQuestion(wrongQ); setLearnUserAnswer(null); setLearnOpen(true); }
+              }}
+              disabled={session.wrongIds.length === 0}
+              className="flex items-center gap-2 px-5 py-2.5 bg-cyan-500/20 border border-cyan-500/40 hover:bg-cyan-500/30 rounded-xl font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <Brain className="size-4" /> Understand Concepts
             </button>
           </div>
         </motion.div>
+        {learnQuestion && (
+          <LearnModal open={learnOpen} onClose={() => setLearnOpen(false)} question={learnQuestion} userAnswer={learnUserAnswer} pool={questions} />
+        )}
       </div>
     );
   }
@@ -343,12 +386,39 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
                 className={`mt-4 p-4 rounded-xl border ${feedback === "correct" ? "bg-green-500/10 border-green-500/30" : "bg-red-500/10 border-red-500/30"}`}
               >
                 <div className="font-bold text-lg mb-1">
-                  {feedback === "correct" ? "✓ Correct! +100 XP" : "❌ Wrong (+10 XP)"}
+                  {feedback === "correct" ? "✓ Correct! +100 XP" : "❌ Incorrect (+10 XP)"}
                 </div>
+                {feedback === "wrong" && (
+                  <div className="grid sm:grid-cols-2 gap-2 my-3">
+                    <div className="p-2 rounded-lg bg-red-500/10 border border-red-500/30 text-sm">
+                      <div className="text-xs text-red-300 uppercase tracking-wide">Your Answer</div>
+                      <div className="font-medium">{selected !== null ? `${String.fromCharCode(65 + selected)}. ${current.options[selected]}` : "—"}</div>
+                    </div>
+                    <div className="p-2 rounded-lg bg-green-500/10 border border-green-500/30 text-sm">
+                      <div className="text-xs text-green-300 uppercase tracking-wide">Correct Answer</div>
+                      <div className="font-medium">{String.fromCharCode(65 + current.correctAnswer)}. {current.options[current.correctAnswer]}</div>
+                    </div>
+                  </div>
+                )}
                 <div className="text-sm text-white/80">{current.explanation}</div>
-                <div className="text-xs text-white/50 mt-2">
-                  {session.pos + 1 >= session.queue.length ? "Showing results..." : "Loading next question..."}
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    onClick={() => { setLearnQuestion(current); setLearnUserAnswer(selected); setLearnOpen(true); }}
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-fuchsia-500 to-cyan-500 rounded-lg text-sm font-semibold"
+                  >
+                    <BookOpen className="size-4" /> 📖 Understand This Question
+                  </button>
+                  {feedback === "wrong" && (
+                    <button onClick={advance} className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 border border-white/20 hover:bg-white/15 rounded-lg text-sm font-semibold">
+                      Next Question <ChevronRight className="size-4" />
+                    </button>
+                  )}
                 </div>
+                {feedback === "correct" && (
+                  <div className="text-xs text-white/50 mt-2">
+                    {session.pos + 1 >= session.queue.length ? "Showing results..." : "Loading next question..."}
+                  </div>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
@@ -388,6 +458,16 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
           </motion.div>
         )}
       </AnimatePresence>
+
+      {learnQuestion && (
+        <LearnModal
+          open={learnOpen}
+          onClose={() => setLearnOpen(false)}
+          question={learnQuestion}
+          userAnswer={learnUserAnswer}
+          pool={questions}
+        />
+      )}
     </div>
   );
 }
