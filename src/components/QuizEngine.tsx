@@ -458,6 +458,16 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
           </motion.div>
         )}
       </AnimatePresence>
+
+      {learnQuestion && (
+        <LearnModal
+          open={learnOpen}
+          onClose={() => setLearnOpen(false)}
+          question={learnQuestion}
+          userAnswer={learnUserAnswer}
+          pool={questions}
+        />
+      )}
     </div>
   );
 }
