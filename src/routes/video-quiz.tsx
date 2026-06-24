@@ -340,7 +340,7 @@ function QuizRunner({
 
   return (
     <div className="max-w-3xl mx-auto">
-      {showConfetti && <Confetti />}
+      {showConfetti && <Confetti trigger={idx + 1} />}
       <div className="flex items-center justify-between text-xs text-white/60 mb-2">
         <span>
           Question {idx + 1} / {quiz.length} • {typeLabel(activeQ.type)}
@@ -784,7 +784,7 @@ function CompletionScreen({
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">
-      <Confetti />
+      <Confetti trigger={1} />
       <div className="bg-gradient-to-br from-fuchsia-500/15 to-cyan-500/15 border border-white/15 rounded-3xl p-8 text-center">
         <div className="text-5xl mb-2">🎉</div>
         <h2 className="text-3xl font-extrabold">Quiz Completed!</h2>
