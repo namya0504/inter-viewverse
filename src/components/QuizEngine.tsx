@@ -85,6 +85,9 @@ export function QuizEngine({ category, questions, title, accent = "from-fuchsia-
   const [timer, setTimer] = useState(0);
   const [confetti, setConfetti] = useState(0);
   const [popup, setPopup] = useState<string | null>(null);
+  const [learnOpen, setLearnOpen] = useState(false);
+  const [learnQuestion, setLearnQuestion] = useState<Question | null>(null);
+  const [learnUserAnswer, setLearnUserAnswer] = useState<number | null>(null);
 
   const isComplete = !!session && session.pos >= session.queue.length;
   const currentId = session && !isComplete ? session.queue[session.pos] : null;
