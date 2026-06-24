@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useProgress } from "@/lib/storage";
-import { Zap, Flame, Trophy, Home, LayoutDashboard, BarChart3 } from "lucide-react";
+import { Zap, Flame, Trophy, Home, LayoutDashboard, BarChart3, Youtube } from "lucide-react";
 import type { ReactNode } from "react";
 
 const navItems = [
   { to: "/", label: "Home", icon: Home },
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/video-quiz", label: "Video Quiz", icon: Youtube },
   { to: "/progress", label: "Progress", icon: BarChart3 },
   { to: "/achievements", label: "Achievements", icon: Trophy },
 ];
