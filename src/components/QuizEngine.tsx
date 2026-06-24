@@ -4,7 +4,8 @@ import { Link } from "@tanstack/react-router";
 import type { Question } from "@/data/dsa";
 import { recordAnswer, toggleFavorite, useProgress, type Category } from "@/lib/storage";
 import { Confetti } from "./Confetti";
-import { Heart, Lightbulb, Shuffle, ChevronRight, Search, Eye, Timer, RotateCcw, Home, Target, Trophy } from "lucide-react";
+import { LearnModal } from "./LearnModal";
+import { Heart, Lightbulb, Shuffle, ChevronRight, Eye, Timer, RotateCcw, Home, Target, Trophy, BookOpen, Brain } from "lucide-react";
 
 interface Props {
   category: Category;
