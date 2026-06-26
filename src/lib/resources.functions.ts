@@ -73,11 +73,10 @@ export const addResource = createServerFn({ method: "POST" })
           user_id: userId,
           chunk_index: idx,
           content,
-          metadata: { title: data.title, resource_type: data.resource_type } as Record<string, unknown>,
-          embedding: all[idx] as unknown as string,
+          metadata: { title: data.title, resource_type: data.resource_type },
+          embedding: JSON.stringify(all[idx]),
         }));
-        // supabase-js handles vector via array
-        const { error: cErr } = await supabase.from("resource_chunks").insert(rows);
+        const { error: cErr } = await supabase.from("resource_chunks").insert(rows as never);
         if (cErr) console.error("chunk insert", cErr);
       } catch (e) {
         console.error("embed failed", e);
@@ -135,7 +134,7 @@ export const updateResource = createServerFn({ method: "POST" })
       tags: z.array(z.string()).optional(),
     }).parse(input))
   .handler(async ({ data, context }) => {
-    const patch: Record<string, unknown> = {};
+    const patch: { title?: string; tags?: string[] } = {};
     if (data.title !== undefined) patch.title = data.title;
     if (data.tags !== undefined) patch.tags = data.tags;
     const { error } = await context.supabase.from("resources").update(patch).eq("id", data.id);
