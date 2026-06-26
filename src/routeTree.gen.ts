@@ -12,17 +12,25 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebRouteImport } from './routes/web'
 import { Route as VideoQuizRouteImport } from './routes/video-quiz'
 import { Route as VideoHistoryRouteImport } from './routes/video-history'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as OsRouteImport } from './routes/os'
 import { Route as OopRouteImport } from './routes/oop'
+import { Route as KnowledgeGraphRouteImport } from './routes/knowledge-graph'
 import { Route as HrRouteImport } from './routes/hr'
 import { Route as DsaRouteImport } from './routes/dsa'
 import { Route as DbmsRouteImport } from './routes/dbms'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AptitudeRouteImport } from './routes/aptitude'
 import { Route as AppDevRouteImport } from './routes/app-dev'
 import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedResourcesRouteImport } from './routes/_authenticated/resources'
+import { Route as AuthenticatedChatRouteImport } from './routes/_authenticated/chat'
+import { Route as AuthenticatedChatThreadIdRouteImport } from './routes/_authenticated/chat.$threadId'
 
 const WebRoute = WebRouteImport.update({
   id: '/web',
@@ -39,6 +47,11 @@ const VideoHistoryRoute = VideoHistoryRouteImport.update({
   path: '/video-history',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgressRoute = ProgressRouteImport.update({
   id: '/progress',
   path: '/progress',
@@ -52,6 +65,11 @@ const OsRoute = OsRouteImport.update({
 const OopRoute = OopRouteImport.update({
   id: '/oop',
   path: '/oop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeGraphRoute = KnowledgeGraphRouteImport.update({
+  id: '/knowledge-graph',
+  path: '/knowledge-graph',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HrRoute = HrRouteImport.update({
@@ -74,6 +92,11 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AptitudeRoute = AptitudeRouteImport.update({
   id: '/aptitude',
   path: '/aptitude',
@@ -89,60 +112,107 @@ const AchievementsRoute = AchievementsRouteImport.update({
   path: '/achievements',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedResourcesRoute = AuthenticatedResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChatRoute = AuthenticatedChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedChatThreadIdRoute =
+  AuthenticatedChatThreadIdRouteImport.update({
+    id: '/$threadId',
+    path: '/$threadId',
+    getParentRoute: () => AuthenticatedChatRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
   '/app-dev': typeof AppDevRoute
   '/aptitude': typeof AptitudeRoute
+  '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/dbms': typeof DbmsRoute
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
+  '/knowledge-graph': typeof KnowledgeGraphRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
+  '/roadmap': typeof RoadmapRoute
   '/video-history': typeof VideoHistoryRoute
   '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
+  '/chat': typeof AuthenticatedChatRouteWithChildren
+  '/resources': typeof AuthenticatedResourcesRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/achievements': typeof AchievementsRoute
   '/app-dev': typeof AppDevRoute
   '/aptitude': typeof AptitudeRoute
+  '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/dbms': typeof DbmsRoute
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
+  '/knowledge-graph': typeof KnowledgeGraphRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
+  '/roadmap': typeof RoadmapRoute
   '/video-history': typeof VideoHistoryRoute
   '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
+  '/chat': typeof AuthenticatedChatRouteWithChildren
+  '/resources': typeof AuthenticatedResourcesRoute
+  '/api/chat': typeof ApiChatRoute
+  '/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/achievements': typeof AchievementsRoute
   '/app-dev': typeof AppDevRoute
   '/aptitude': typeof AptitudeRoute
+  '/auth': typeof AuthRoute
   '/dashboard': typeof DashboardRoute
   '/dbms': typeof DbmsRoute
   '/dsa': typeof DsaRoute
   '/hr': typeof HrRoute
+  '/knowledge-graph': typeof KnowledgeGraphRoute
   '/oop': typeof OopRoute
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
+  '/roadmap': typeof RoadmapRoute
   '/video-history': typeof VideoHistoryRoute
   '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
+  '/_authenticated/chat': typeof AuthenticatedChatRouteWithChildren
+  '/_authenticated/resources': typeof AuthenticatedResourcesRoute
+  '/api/chat': typeof ApiChatRoute
+  '/_authenticated/chat/$threadId': typeof AuthenticatedChatThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -151,65 +221,92 @@ export interface FileRouteTypes {
     | '/achievements'
     | '/app-dev'
     | '/aptitude'
+    | '/auth'
     | '/dashboard'
     | '/dbms'
     | '/dsa'
     | '/hr'
+    | '/knowledge-graph'
     | '/oop'
     | '/os'
     | '/progress'
+    | '/roadmap'
     | '/video-history'
     | '/video-quiz'
     | '/web'
+    | '/chat'
+    | '/resources'
+    | '/api/chat'
+    | '/chat/$threadId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/achievements'
     | '/app-dev'
     | '/aptitude'
+    | '/auth'
     | '/dashboard'
     | '/dbms'
     | '/dsa'
     | '/hr'
+    | '/knowledge-graph'
     | '/oop'
     | '/os'
     | '/progress'
+    | '/roadmap'
     | '/video-history'
     | '/video-quiz'
     | '/web'
+    | '/chat'
+    | '/resources'
+    | '/api/chat'
+    | '/chat/$threadId'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/achievements'
     | '/app-dev'
     | '/aptitude'
+    | '/auth'
     | '/dashboard'
     | '/dbms'
     | '/dsa'
     | '/hr'
+    | '/knowledge-graph'
     | '/oop'
     | '/os'
     | '/progress'
+    | '/roadmap'
     | '/video-history'
     | '/video-quiz'
     | '/web'
+    | '/_authenticated/chat'
+    | '/_authenticated/resources'
+    | '/api/chat'
+    | '/_authenticated/chat/$threadId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AchievementsRoute: typeof AchievementsRoute
   AppDevRoute: typeof AppDevRoute
   AptitudeRoute: typeof AptitudeRoute
+  AuthRoute: typeof AuthRoute
   DashboardRoute: typeof DashboardRoute
   DbmsRoute: typeof DbmsRoute
   DsaRoute: typeof DsaRoute
   HrRoute: typeof HrRoute
+  KnowledgeGraphRoute: typeof KnowledgeGraphRoute
   OopRoute: typeof OopRoute
   OsRoute: typeof OsRoute
   ProgressRoute: typeof ProgressRoute
+  RoadmapRoute: typeof RoadmapRoute
   VideoHistoryRoute: typeof VideoHistoryRoute
   VideoQuizRoute: typeof VideoQuizRoute
   WebRoute: typeof WebRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -235,6 +332,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VideoHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/progress': {
       id: '/progress'
       path: '/progress'
@@ -254,6 +358,13 @@ declare module '@tanstack/react-router' {
       path: '/oop'
       fullPath: '/oop'
       preLoaderRoute: typeof OopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge-graph': {
+      id: '/knowledge-graph'
+      path: '/knowledge-graph'
+      fullPath: '/knowledge-graph'
+      preLoaderRoute: typeof KnowledgeGraphRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hr': {
@@ -284,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aptitude': {
       id: '/aptitude'
       path: '/aptitude'
@@ -305,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AchievementsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -312,35 +437,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/resources': {
+      id: '/_authenticated/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof AuthenticatedResourcesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/chat': {
+      id: '/_authenticated/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof AuthenticatedChatRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/chat/$threadId': {
+      id: '/_authenticated/chat/$threadId'
+      path: '/$threadId'
+      fullPath: '/chat/$threadId'
+      preLoaderRoute: typeof AuthenticatedChatThreadIdRouteImport
+      parentRoute: typeof AuthenticatedChatRoute
+    }
   }
 }
 
+interface AuthenticatedChatRouteChildren {
+  AuthenticatedChatThreadIdRoute: typeof AuthenticatedChatThreadIdRoute
+}
+
+const AuthenticatedChatRouteChildren: AuthenticatedChatRouteChildren = {
+  AuthenticatedChatThreadIdRoute: AuthenticatedChatThreadIdRoute,
+}
+
+const AuthenticatedChatRouteWithChildren =
+  AuthenticatedChatRoute._addFileChildren(AuthenticatedChatRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedChatRoute: typeof AuthenticatedChatRouteWithChildren
+  AuthenticatedResourcesRoute: typeof AuthenticatedResourcesRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedChatRoute: AuthenticatedChatRouteWithChildren,
+  AuthenticatedResourcesRoute: AuthenticatedResourcesRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AchievementsRoute: AchievementsRoute,
   AppDevRoute: AppDevRoute,
   AptitudeRoute: AptitudeRoute,
+  AuthRoute: AuthRoute,
   DashboardRoute: DashboardRoute,
   DbmsRoute: DbmsRoute,
   DsaRoute: DsaRoute,
   HrRoute: HrRoute,
+  KnowledgeGraphRoute: KnowledgeGraphRoute,
   OopRoute: OopRoute,
   OsRoute: OsRoute,
   ProgressRoute: ProgressRoute,
+  RoadmapRoute: RoadmapRoute,
   VideoHistoryRoute: VideoHistoryRoute,
   VideoQuizRoute: VideoQuizRoute,
   WebRoute: WebRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
