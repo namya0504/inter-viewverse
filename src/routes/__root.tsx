@@ -77,14 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "InterviewVerse – AI-Powered Interview Preparation" },
+      { name: "description", content: "Master interviews with AI-powered quizzes, personalized learning, knowledge graphs, video-to-quiz generation, and intelligent resource chat." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "InterviewVerse – AI-Powered Interview Preparation" },
+      { property: "og:description", content: "Master interviews with AI-powered quizzes, personalized learning, knowledge graphs, video-to-quiz generation, and intelligent resource chat." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:title", content: "InterviewVerse – AI-Powered Interview Preparation" },
+      { name: "twitter:description", content: "Master interviews with AI-powered quizzes, personalized learning, knowledge graphs, video-to-quiz generation, and intelligent resource chat." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1099f0e0-2694-4b89-b8d7-c4062aab439f" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/1099f0e0-2694-4b89-b8d7-c4062aab439f" },
     ],
     links: [
       {
