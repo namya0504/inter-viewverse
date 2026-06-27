@@ -28,8 +28,7 @@ function SettingsPage() {
           <button
             onClick={() => {
               if (confirm("Reset all progress? This cannot be undone.")) {
-                resetProgress();
-                Object.keys(localStorage).filter(k => k.startsWith("interviewverse:")).forEach(k => localStorage.removeItem(k));
+                Object.keys(localStorage).filter(k => k.startsWith("interviewverse:") || k.startsWith("iv:")).forEach(k => localStorage.removeItem(k));
                 setCleared(true);
               }
             }}
