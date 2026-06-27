@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as WebRouteImport } from './routes/web'
 import { Route as VideoQuizRouteImport } from './routes/video-quiz'
 import { Route as VideoHistoryRouteImport } from './routes/video-history'
+import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as OsRouteImport } from './routes/os'
@@ -42,6 +43,11 @@ const VideoQuizRoute = VideoQuizRouteImport.update({
 const VideoHistoryRoute = VideoHistoryRouteImport.update({
   id: '/video-history',
   path: '/video-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoadmapRoute = RoadmapRouteImport.update({
@@ -139,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
   '/roadmap': typeof RoadmapRoute
+  '/settings': typeof SettingsRoute
   '/video-history': typeof VideoHistoryRoute
   '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
   '/roadmap': typeof RoadmapRoute
+  '/settings': typeof SettingsRoute
   '/video-history': typeof VideoHistoryRoute
   '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/os': typeof OsRoute
   '/progress': typeof ProgressRoute
   '/roadmap': typeof RoadmapRoute
+  '/settings': typeof SettingsRoute
   '/video-history': typeof VideoHistoryRoute
   '/video-quiz': typeof VideoQuizRoute
   '/web': typeof WebRoute
@@ -203,6 +212,7 @@ export interface FileRouteTypes {
     | '/os'
     | '/progress'
     | '/roadmap'
+    | '/settings'
     | '/video-history'
     | '/video-quiz'
     | '/web'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/os'
     | '/progress'
     | '/roadmap'
+    | '/settings'
     | '/video-history'
     | '/video-quiz'
     | '/web'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/os'
     | '/progress'
     | '/roadmap'
+    | '/settings'
     | '/video-history'
     | '/video-quiz'
     | '/web'
@@ -266,6 +278,7 @@ export interface RootRouteChildren {
   OsRoute: typeof OsRoute
   ProgressRoute: typeof ProgressRoute
   RoadmapRoute: typeof RoadmapRoute
+  SettingsRoute: typeof SettingsRoute
   VideoHistoryRoute: typeof VideoHistoryRoute
   VideoQuizRoute: typeof VideoQuizRoute
   WebRoute: typeof WebRoute
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       path: '/video-history'
       fullPath: '/video-history'
       preLoaderRoute: typeof VideoHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/roadmap': {
@@ -436,6 +456,7 @@ const rootRouteChildren: RootRouteChildren = {
   OsRoute: OsRoute,
   ProgressRoute: ProgressRoute,
   RoadmapRoute: RoadmapRoute,
+  SettingsRoute: SettingsRoute,
   VideoHistoryRoute: VideoHistoryRoute,
   VideoQuizRoute: VideoQuizRoute,
   WebRoute: WebRoute,

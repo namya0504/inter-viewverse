@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Layout } from "@/components/Layout";
-import { useProgress, resetProgress } from "@/lib/storage";
+import { useProgress } from "@/lib/storage";
 import { useState } from "react";
 
 export const Route = createFileRoute("/settings")({
