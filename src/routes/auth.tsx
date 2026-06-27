@@ -20,7 +20,7 @@ function AuthPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (data.user) nav({ to: "/chat" });
+      if (data.user) nav({ to: "/resources" });
     });
   }, [nav]);
 
@@ -32,7 +32,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signUp({
           email, password,
           options: {
-            emailRedirectTo: `${window.location.origin}/chat`,
+            emailRedirectTo: `${window.location.origin}/resources`,
             data: { full_name: name },
           },
         });
@@ -41,7 +41,7 @@ function AuthPage() {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
       }
-      nav({ to: "/chat" });
+      nav({ to: "/resources" });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed");
     } finally { setLoading(false); }
@@ -52,7 +52,7 @@ function AuthPage() {
     const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
     if (res.error) { setError(res.error.message ?? "Google sign-in failed"); return; }
     if (res.redirected) return;
-    nav({ to: "/chat" });
+    nav({ to: "/resources" });
   }
 
   return (
@@ -63,7 +63,7 @@ function AuthPage() {
           <span className="bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">InterviewVerse</span>
         </Link>
         <h1 className="text-2xl font-bold mb-1">{mode === "signin" ? "Welcome back" : "Create your account"}</h1>
-        <p className="text-sm text-white/60 mb-6">Sign in to use AI Chat, Resources, and your personal knowledge graph.</p>
+        <p className="text-sm text-white/60 mb-6">Sign in to use Resources and your personal knowledge graph.</p>
 
         <button onClick={google} className="w-full mb-3 flex items-center justify-center gap-2 bg-white text-gray-900 font-medium rounded-lg py-2.5 hover:bg-white/90 transition">
           <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.4 29.3 35 24 35c-6.1 0-11-4.9-11-11s4.9-11 11-11c2.8 0 5.3 1 7.2 2.7l5.7-5.7C33.5 6.5 29 4.5 24 4.5 13.2 4.5 4.5 13.2 4.5 24S13.2 43.5 24 43.5 43.5 34.8 43.5 24c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 16 19 13 24 13c2.8 0 5.3 1 7.2 2.7l5.7-5.7C33.5 6.5 29 4.5 24 4.5 16.3 4.5 9.7 8.9 6.3 14.7z"/><path fill="#4CAF50" d="M24 43.5c5 0 9.4-1.9 12.7-5l-5.9-4.8C28.8 35.3 26.5 36 24 36c-5.3 0-9.7-3.4-11.3-8.1l-6.5 5C9.5 38.9 16.2 43.5 24 43.5z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l5.9 4.8C40.9 35.5 43.5 30.2 43.5 24c0-1.2-.1-2.4-.4-3.5z"/></svg>

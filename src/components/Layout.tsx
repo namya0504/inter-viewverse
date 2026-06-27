@@ -3,12 +3,11 @@ import { motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { useProgress } from "@/lib/storage";
 import { supabase } from "@/integrations/supabase/client";
-import { Zap, Flame, Trophy, Home, LayoutDashboard, BarChart3, Youtube, Network, Map, MessageSquare, FolderOpen, LogOut, LogIn } from "lucide-react";
+import { Zap, Flame, Trophy, Home, LayoutDashboard, BarChart3, Youtube, Network, Map, FolderOpen, LogOut, LogIn } from "lucide-react";
 
 const navItems = [
   { to: "/", label: "Home", icon: Home },
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/chat", label: "AI Chat", icon: MessageSquare },
   { to: "/resources", label: "Resources", icon: FolderOpen },
   { to: "/knowledge-graph", label: "Graph", icon: Network },
   { to: "/roadmap", label: "Roadmap", icon: Map },
