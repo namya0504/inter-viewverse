@@ -52,6 +52,19 @@ export function Layout({ children }: { children: ReactNode }) {
   useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
+    const SRC = "https://www.noupe.com/embed/019f0dd2c9117228b73dcc4d89612d32c598.js";
+    if (typeof document === "undefined") return;
+    if (document.querySelector(`script[data-noupe-chat="1"]`)) return;
+    const s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
+    s.defer = true;
+    s.dataset.noupeChat = "1";
+    s.onerror = () => { s.remove(); };
+    document.body.appendChild(s);
+  }, []);
+
+  useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? null));
     const { data: sub } = supabase.auth.onAuthStateChange((_e, sess) => setEmail(sess?.user?.email ?? null));
     return () => sub.subscription.unsubscribe();
