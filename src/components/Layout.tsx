@@ -2,6 +2,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState, type ReactNode } from "react";
 import { useProgress } from "@/lib/storage";
+import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import {
   Zap, Flame, Trophy, Home, LayoutDashboard, BarChart3, Youtube, Network, Map,
@@ -218,6 +219,7 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         {children}
       </motion.main>
+      <Footer />
     </div>
   );
 }
