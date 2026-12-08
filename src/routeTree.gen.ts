@@ -9,105 +9,34 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WebRouteImport } from './routes/web'
-import { Route as VideoQuizRouteImport } from './routes/video-quiz'
-import { Route as VideoHistoryRouteImport } from './routes/video-history'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as RoadmapRouteImport } from './routes/roadmap'
-import { Route as ProgressRouteImport } from './routes/progress'
-import { Route as OsRouteImport } from './routes/os'
-import { Route as OopRouteImport } from './routes/oop'
-import { Route as KnowledgeGraphRouteImport } from './routes/knowledge-graph'
-import { Route as HrRouteImport } from './routes/hr'
-import { Route as DsaRouteImport } from './routes/dsa'
-import { Route as DbmsRouteImport } from './routes/dbms'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as AuthRouteImport } from './routes/auth'
-import { Route as AptitudeRouteImport } from './routes/aptitude'
-import { Route as AppDevRouteImport } from './routes/app-dev'
-import { Route as AchievementsRouteImport } from './routes/achievements'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as AppDevRouteImport } from './routes/app-dev'
+import { Route as AptitudeRouteImport } from './routes/aptitude'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DbmsRouteImport } from './routes/dbms'
+import { Route as DsaRouteImport } from './routes/dsa'
+import { Route as HrRouteImport } from './routes/hr'
+import { Route as KnowledgeGraphRouteImport } from './routes/knowledge-graph'
+import { Route as OopRouteImport } from './routes/oop'
+import { Route as OsRouteImport } from './routes/os'
+import { Route as ProgressRouteImport } from './routes/progress'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as VideoHistoryRouteImport } from './routes/video-history'
+import { Route as VideoQuizRouteImport } from './routes/video-quiz'
+import { Route as WebRouteImport } from './routes/web'
 import { Route as AuthenticatedResourcesRouteImport } from './routes/_authenticated/resources'
 
-const WebRoute = WebRouteImport.update({
-  id: '/web',
-  path: '/web',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VideoQuizRoute = VideoQuizRouteImport.update({
-  id: '/video-quiz',
-  path: '/video-quiz',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const VideoHistoryRoute = VideoHistoryRouteImport.update({
-  id: '/video-history',
-  path: '/video-history',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RoadmapRoute = RoadmapRouteImport.update({
-  id: '/roadmap',
-  path: '/roadmap',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProgressRoute = ProgressRouteImport.update({
-  id: '/progress',
-  path: '/progress',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OsRoute = OsRouteImport.update({
-  id: '/os',
-  path: '/os',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OopRoute = OopRouteImport.update({
-  id: '/oop',
-  path: '/oop',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KnowledgeGraphRoute = KnowledgeGraphRouteImport.update({
-  id: '/knowledge-graph',
-  path: '/knowledge-graph',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HrRoute = HrRouteImport.update({
-  id: '/hr',
-  path: '/hr',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DsaRoute = DsaRouteImport.update({
-  id: '/dsa',
-  path: '/dsa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DbmsRoute = DbmsRouteImport.update({
-  id: '/dbms',
-  path: '/dbms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AuthRoute = AuthRouteImport.update({
-  id: '/auth',
-  path: '/auth',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AptitudeRoute = AptitudeRouteImport.update({
-  id: '/aptitude',
-  path: '/aptitude',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AppDevRoute = AppDevRouteImport.update({
-  id: '/app-dev',
-  path: '/app-dev',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AchievementsRoute = AchievementsRouteImport.update({
@@ -115,13 +44,84 @@ const AchievementsRoute = AchievementsRouteImport.update({
   path: '/achievements',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AppDevRoute = AppDevRouteImport.update({
+  id: '/app-dev',
+  path: '/app-dev',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AptitudeRoute = AptitudeRouteImport.update({
+  id: '/aptitude',
+  path: '/aptitude',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DbmsRoute = DbmsRouteImport.update({
+  id: '/dbms',
+  path: '/dbms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DsaRoute = DsaRouteImport.update({
+  id: '/dsa',
+  path: '/dsa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HrRoute = HrRouteImport.update({
+  id: '/hr',
+  path: '/hr',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KnowledgeGraphRoute = KnowledgeGraphRouteImport.update({
+  id: '/knowledge-graph',
+  path: '/knowledge-graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OopRoute = OopRouteImport.update({
+  id: '/oop',
+  path: '/oop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OsRoute = OsRouteImport.update({
+  id: '/os',
+  path: '/os',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgressRoute = ProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoHistoryRoute = VideoHistoryRouteImport.update({
+  id: '/video-history',
+  path: '/video-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VideoQuizRoute = VideoQuizRouteImport.update({
+  id: '/video-quiz',
+  path: '/video-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebRoute = WebRouteImport.update({
+  id: '/web',
+  path: '/web',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedResourcesRoute = AuthenticatedResourcesRouteImport.update({
@@ -286,123 +286,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/web': {
-      id: '/web'
-      path: '/web'
-      fullPath: '/web'
-      preLoaderRoute: typeof WebRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/video-quiz': {
-      id: '/video-quiz'
-      path: '/video-quiz'
-      fullPath: '/video-quiz'
-      preLoaderRoute: typeof VideoQuizRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/video-history': {
-      id: '/video-history'
-      path: '/video-history'
-      fullPath: '/video-history'
-      preLoaderRoute: typeof VideoHistoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/roadmap': {
-      id: '/roadmap'
-      path: '/roadmap'
-      fullPath: '/roadmap'
-      preLoaderRoute: typeof RoadmapRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/progress': {
-      id: '/progress'
-      path: '/progress'
-      fullPath: '/progress'
-      preLoaderRoute: typeof ProgressRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/os': {
-      id: '/os'
-      path: '/os'
-      fullPath: '/os'
-      preLoaderRoute: typeof OsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oop': {
-      id: '/oop'
-      path: '/oop'
-      fullPath: '/oop'
-      preLoaderRoute: typeof OopRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/knowledge-graph': {
-      id: '/knowledge-graph'
-      path: '/knowledge-graph'
-      fullPath: '/knowledge-graph'
-      preLoaderRoute: typeof KnowledgeGraphRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hr': {
-      id: '/hr'
-      path: '/hr'
-      fullPath: '/hr'
-      preLoaderRoute: typeof HrRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dsa': {
-      id: '/dsa'
-      path: '/dsa'
-      fullPath: '/dsa'
-      preLoaderRoute: typeof DsaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dbms': {
-      id: '/dbms'
-      path: '/dbms'
-      fullPath: '/dbms'
-      preLoaderRoute: typeof DbmsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/auth': {
-      id: '/auth'
-      path: '/auth'
-      fullPath: '/auth'
-      preLoaderRoute: typeof AuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aptitude': {
-      id: '/aptitude'
-      path: '/aptitude'
-      fullPath: '/aptitude'
-      preLoaderRoute: typeof AptitudeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/app-dev': {
-      id: '/app-dev'
-      path: '/app-dev'
-      fullPath: '/app-dev'
-      preLoaderRoute: typeof AppDevRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/achievements': {
-      id: '/achievements'
-      path: '/achievements'
-      fullPath: '/achievements'
-      preLoaderRoute: typeof AchievementsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -412,11 +300,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/achievements': {
+      id: '/achievements'
+      path: '/achievements'
+      fullPath: '/achievements'
+      preLoaderRoute: typeof AchievementsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app-dev': {
+      id: '/app-dev'
+      path: '/app-dev'
+      fullPath: '/app-dev'
+      preLoaderRoute: typeof AppDevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aptitude': {
+      id: '/aptitude'
+      path: '/aptitude'
+      fullPath: '/aptitude'
+      preLoaderRoute: typeof AptitudeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dbms': {
+      id: '/dbms'
+      path: '/dbms'
+      fullPath: '/dbms'
+      preLoaderRoute: typeof DbmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dsa': {
+      id: '/dsa'
+      path: '/dsa'
+      fullPath: '/dsa'
+      preLoaderRoute: typeof DsaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hr': {
+      id: '/hr'
+      path: '/hr'
+      fullPath: '/hr'
+      preLoaderRoute: typeof HrRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/knowledge-graph': {
+      id: '/knowledge-graph'
+      path: '/knowledge-graph'
+      fullPath: '/knowledge-graph'
+      preLoaderRoute: typeof KnowledgeGraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/oop': {
+      id: '/oop'
+      path: '/oop'
+      fullPath: '/oop'
+      preLoaderRoute: typeof OopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/os': {
+      id: '/os'
+      path: '/os'
+      fullPath: '/os'
+      preLoaderRoute: typeof OsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/progress': {
+      id: '/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof ProgressRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-history': {
+      id: '/video-history'
+      path: '/video-history'
+      fullPath: '/video-history'
+      preLoaderRoute: typeof VideoHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/video-quiz': {
+      id: '/video-quiz'
+      path: '/video-quiz'
+      fullPath: '/video-quiz'
+      preLoaderRoute: typeof VideoQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web': {
+      id: '/web'
+      path: '/web'
+      fullPath: '/web'
+      preLoaderRoute: typeof WebRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/resources': {
@@ -464,3 +464,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
