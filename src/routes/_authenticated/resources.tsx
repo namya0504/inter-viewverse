@@ -1,11 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Layout } from "@/components/Layout";
 import { addResource, deleteResource, generateQuizFromResource, listResources } from "@/lib/resources.functions";
 import { fetchUrlText, fetchYouTubeMeta } from "@/lib/fetch.functions";
-import { FileText, Globe, Loader2, MessageSquare, Plus, Sparkles, Trash2, Upload, Youtube } from "lucide-react";
+import { FileText, Globe, Loader2, Plus, Sparkles, Trash2, Upload, Youtube } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/resources")({
   head: () => ({ meta: [{ title: "Resources — InterviewVerse" }] }),
@@ -86,7 +86,7 @@ function ResourcesPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-3xl font-extrabold bg-gradient-to-r from-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">📚 Resource Library</h1>
-          <p className="text-white/60 text-sm mt-1">Upload notes, articles, and videos. They power your AI chat and knowledge graph.</p>
+          <p className="text-white/60 text-sm mt-1">Upload notes, articles, and videos to build your knowledge graph and resource-based quizzes.</p>
         </div>
         <button onClick={() => setOpen(true)} className="flex items-center gap-1.5 bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-4 py-2 rounded-lg font-medium text-sm">
           <Plus className="size-4" /> Add resource
@@ -120,8 +120,7 @@ function ResourcesPage() {
               <div className="mt-2 flex flex-wrap gap-1">{r.key_concepts.slice(0, 5).map((c) => <span key={c} className="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-200">{c}</span>)}</div>
             ) : null}
             <div className="mt-auto pt-3 flex gap-2">
-              <Link to="/chat" className="flex-1 text-xs bg-white/5 hover:bg-white/10 rounded-lg py-1.5 text-center flex items-center justify-center gap-1"><MessageSquare className="size-3" /> Chat</Link>
-              <button onClick={async () => { const q = await genQuiz({ data: { id: r.id, count: 6 } }); setQuiz({ resource: r.title, questions: q.questions, chosen: [] }); }} className="flex-1 text-xs bg-gradient-to-r from-fuchsia-500/30 to-cyan-500/30 hover:opacity-90 rounded-lg py-1.5 flex items-center justify-center gap-1"><Sparkles className="size-3" /> Quiz</button>
+              <button onClick={async () => { const q = await genQuiz({ data: { id: r.id, count: 6 } }); setQuiz({ resource: r.title, questions: q.questions, chosen: [] }); }} className="w-full text-xs bg-gradient-to-r from-fuchsia-500/30 to-cyan-500/30 hover:opacity-90 rounded-lg py-1.5 flex items-center justify-center gap-1"><Sparkles className="size-3" /> Quiz</button>
             </div>
           </div>
         ))}
